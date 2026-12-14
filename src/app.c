@@ -201,7 +201,7 @@ static void go_back(void) {
 
 static int open_zim(const char *name) {
     char p[600]; snprintf(p, sizeof p, "%s/%s", A.dir, name);
-    int err; zim_t *z = zim_open(p, 2, 24u << 20, &err);
+    int err; zim_t *z = zim_open(p, 2, 12u << 20, &err);
     if (!z) { say(1, "Cannot open %s: %s", name, zim_strerror(err)); return -1; }
     if (A.z) zim_close(A.z);
     A.z = z; snprintf(A.zname, sizeof A.zname, "%s", name);
@@ -256,10 +256,10 @@ static void follow_link(void) {
 /* ---------------------------------------------------------------- search */
 
 static const char *CELLS_ACC[40] = {
-    "\xC3\xA1", "\xC3\xA0", "\xC3\xA2", "\xC3\xA3", "\xC3\xA4", "\xC3\xA9", "\xC3\xA8", "\xC3\xAA", "\xC3\xAB", "\xC3\xAD",
-    "\xC3\xAC", "\xC3\xAE", "\xC3\xAF", "\xC3\xB3", "\xC3\xB2", "\xC3\xB4", "\xC3\xB5", "\xC3\xB6", "\xC3\xBA", "\xC3\xB9",
-    "\xC3\xBB", "\xC3\xBC", "\xC3\xA7", "\xC3\xB1", "\xC3\x81", "\xC3\x89", "\xC3\x8D", "\xC3\x93", "\xC3\x9A", "\xC3\x87",
-    "\xC3\x80", "\xC3\x83", "\xC3\x95", "\xC3\x91", "'", "(", ")", "/", ",", "&" };
+"á", "à", "â", "ã", "ä", "é", "è", "ê", "ë", "í",
+    "ì", "î", "ï", "ó", "ò", "ô", "õ", "ö", "ú", "ù",
+    "û", "ü", "ç", "ñ", "Á", "É", "Í", "Ó", "Ú", "Ç",
+    "À", "Ã", "Õ", "Ñ", "'", "(", ")", "/", ",", "&" };
 static const char *ASCII_PAGES[2] = { "abcdefghijklmnopqrstuvwxyz0123456789 -_.", "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 -_." };
 
 static const char *cell(int page, int idx, char *buf) {
@@ -323,7 +323,7 @@ static void draw_search(void) {
     int lh = A.lh;
     char line[160]; snprintf(line, sizeof line, "Search titles: %s_", A.q);
     plat_text(MARGIN, HDR_H + 8, C_HEAD, line, strlen(line));
-    const char *pn[3] = { "abc", "ABC", "\xC3\xA1\xC3\xA9\xC3\xA7" };
+    const char *pn[3] = { "abc", "ABC", "áéç" };
     for (int r = 0; r < 4; r++) for (int c = 0; c < 10; c++) {
         int x = MARGIN + c * 38, y = HDR_H + 44 + r * 38;
         int sel = (A.focus == 0 && A.gx == c && A.gy == r);
