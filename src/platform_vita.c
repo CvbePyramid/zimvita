@@ -101,7 +101,7 @@ int plat_line_height(void) { return g_lh; }
 
 tex_t plat_tex_load(const uint8_t *d, size_t len, int *w, int *h) {
     vita2d_texture *t = NULL;
-    if (len > 8 && !memcmp(d, "\x89PNG", 4)) t = vita2d_load_PNG_buffer(d);                    /* CHECK signature */
+    if (len > 8 && !memcmp(d, "\x89" "PNG", 4)) t = vita2d_load_PNG_buffer(d);                    /* CHECK signature */
     else if (len > 3 && d[0] == 0xFF && d[1] == 0xD8) t = vita2d_load_JPEG_buffer(d, len);   /* CHECK signature */
     if (!t) return NULL;
     vita2d_texture_set_filters(t, SCE_GXM_TEXTURE_FILTER_LINEAR, SCE_GXM_TEXTURE_FILTER_LINEAR);
@@ -120,10 +120,18 @@ void plat_tex_free(tex_t t) {
 }
 
 void plat_tex_draw(tex_t t, int x, int y, int w, int h) {
-    float sx = (float)w / (float)vita2d_texture_get_width(t->t);
-    float sy = (float)h / (float)vita2d_texture_get_height(t->t);
+    if (!t || !t->t || w <= 0 || h <= 0) return;
+    unsigned int tex_w = vita2d_texture_get_width(t->t);
+    unsigned int tex_h = vita2d_texture_get_height(t->t);
+    if (tex_w == 0 || tex_h == 0) return;
+    float sx = (float)w / (float)tex_w;
+    float sy = (float)h / (float)tex_h;
     vita2d_draw_texture_scale(t->t, (float)x, (float)y, sx, sy);
 }
 
-void plat_set_cpu_mhz(int mhz) { scePowerSetArmClockFrequency(mhz); }   /* CHECK: needs to be allowed for your app */
+void plat_set_cpu_mhz(int mhz) {
+    if (mhz < 41 || mhz > 444) return;
+    scePowerSetArmClockFrequency(mhz);   /* CHECK: needs to be allowed for your app */
+}
+
 const char *plat_data_dir(void) { return DATA_DIR; }
