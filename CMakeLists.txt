@@ -47,7 +47,7 @@ endif()
 target_link_libraries(${PROJECT_NAME}.elf
   vita2d freetype png jpeg z m c
   SceDisplay_stub SceGxm_stub SceSysmodule_stub SceCtrl_stub SceTouch_stub
-  ScePower_stub ScePgf_stub ScePvf_stub SceCommonDialog_stub SceAppMgr_stub SceSharedFb_stub)
+  ScePower_stub ScePgf_stub ScePvf_stub SceCommonDialog_stub SceAppMgr_stub)
 
 vita_create_self(${PROJECT_NAME}.self ${PROJECT_NAME}.elf)
 vita_create_vpk(${PROJECT_NAME}.vpk ${VITA_TITLEID} ${PROJECT_NAME}.self
