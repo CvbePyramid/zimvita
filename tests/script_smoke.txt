@@ -1,0 +1,10 @@
+dump home screen
+press cross
+dump article opened (main page)
+press triangle
+press cross 1
+dump search with first key
+press square
+press down
+press cross
+dump
